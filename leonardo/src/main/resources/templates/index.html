@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="...">
+<head>
+    <meta charset="UTF-8">
+    <title>Locadora</title>
+</head>
+<body>
+
+<h1 th:text="${nomeSistema}">Nome Padrão</h1>
+<p th:text="${mensagemBoasVindas}">Mensagem Padrão</p>
+
+<a href="#">Gerenciar Livros</a>
+<br><br>
+<a th:href="@{/sobre}">sobre a biblioteca</a>
+
+<footer>
+    <hr>
+    <p>Status: <span th:text="${statusOperacional}">Status padrão</span></p>
+    <p>&copy; <span th:text="${anoAtual}">2026</span>Biblioteca Leonardo</p>
+</footer>
+
+</body>
+</html>
