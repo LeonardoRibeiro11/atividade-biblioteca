@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Autor - Biblioteca</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1 th:text="${autor.id == null ? 'Cadastro de Novo Autor' : 'Editar Autor'}">
+        Cadastro de Novo Autor
+    </h1>
+
+    <p>Preencha os campos abaixo:</p>
+
+    <form th:action="@{/autores}" th:object="${autor}" method="POST"
+          style="text-align: left; margin-top: 20px;">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div style="margin-bottom: 15px;">
+            <label for="nome">Nome do Autor:</label><br>
+            <input type="text" id="nome" th:field="*{nome}"
+                   required
+                   style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
+
+        <button type="submit"
+                style="background-color: #8b4513; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold;"
+                th:text="${autor.id == null ? 'Salvar Autor' : 'Atualizar Autor'}">
+            Salvar Autor
+        </button>
+    </form>
+
+    <br>
+    <a th:href="@{/autores}">Voltar para a Lista</a>
+</div>
+
+</body>
+</html>

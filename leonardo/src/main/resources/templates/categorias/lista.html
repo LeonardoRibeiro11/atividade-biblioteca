@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Categorias - Biblioteca</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Categorias da Biblioteca</h1>
+    <p>Lista de categorias cadastradas no sistema:</p>
+
+    <div style="margin-bottom: 20px;">
+        <a th:href="@{/categorias/novo}"
+           style="background-color: #5c3a21; color: white; padding: 8px 12px; text-decoration: none; border-radius: 4px; display: inline-block;">
+            + Cadastrar Nova Categoria
+        </a>
+
+        <a th:href="@{/}"
+           style="margin-left: 10px; color: #8b4513; text-decoration: none; font-weight: bold;">
+            Voltar ao Início
+        </a>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left;">
+        <thead>
+        <tr style="border-bottom: 2px solid #8b4513; background-color: #faedcd;">
+            <th style="padding: 10px;">ID</th>
+            <th style="padding: 10px;">Nome</th>
+            <th style="padding: 10px; text-align: center;">Ações</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="categoria : ${categorias}" style="border-bottom: 1px solid #ddd;">
+
+            <td style="padding: 10px;" th:text="${categoria.id}">
+                ID
+            </td>
+
+            <td style="padding: 10px;" th:text="${categoria.nome}">
+                Nome
+            </td>
+
+            <td style="padding: 10px; text-align: center;">
+
+                <a th:href="@{/categorias/editar/{id}(id=${categoria.id})}"
+                   style="background-color: #5c3a21; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 0.9em;">
+                    Editar
+                </a>
+
+                <form th:action="@{/categorias/excluir/{id}(id=${categoria.id})}"
+                      method="POST"
+                      style="display: inline;">
+
+                    <button type="submit"
+                            style="background-color: #a42a2a; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em;">
+                        Excluir
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(categorias)}">
+            <td colspan="3"
+                style="padding: 15px; text-align: center; color: #666;">
+                Nenhuma categoria cadastrada no momento.
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -8,27 +9,47 @@
 <body>
 
 <div class="container">
-    <h1>Cadastro de Novo Livro</h1>
-    <p>Preencha os campos abaixo para cadastrar um livro:</p>
+    <h1 th:text="${livro.id == null ? 'Cadastro de Novo Livro' : 'Editar Livro'}">
+        Cadastro de Novo Livro
+    </h1>
 
-    <form action="#" th:action="@{/livros}" th:object="${livro}" method="POST" style="text-align: left; margin-top: 20px;">
+    <p>Preencha os campos abaixo:</p>
+
+    <form th:action="@{/livros}" th:object="${livro}" method="POST"
+          style="text-align: left; margin-top: 20px;">
+
+        <input type="hidden" th:field="*{id}">
 
         <div style="margin-bottom: 15px;">
             <label for="titulo">Título:</label><br>
-            <input type="text" id="titulo" th:field="*{titulo}" required style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+            <input type="text" id="titulo" th:field="*{titulo}"
+                   required
+                   style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
         </div>
 
         <div style="margin-bottom: 15px;">
             <label for="autor">Autor:</label><br>
-            <input type="text" id="autor" th:field="*{autor}" required style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+            <input type="text" id="autor" th:field="*{autor}"
+                   required
+                   style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
         </div>
 
+        <div style="margin-bottom: 15px;">
+            <label for="ano">Ano de publicação:</label><br>
+            <input type="number" id="ano" th:field="*{ano}"
+                   required
+                   style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+        </div>
 
-        <button type="submit" style="background-color: #8b4513; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold;">Salvar Livro</button>
+        <button type="submit"
+                style="background-color: #8b4513; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold;"
+                th:text="${livro.id == null ? 'Salvar Livro' : 'Atualizar Livro'}">
+            Salvar Livro
+        </button>
     </form>
 
     <br>
-    <a th:href="@{/livros}">Voltar para o Início</a>
+    <a th:href="@{/livros}">Voltar para a Lista</a>
 </div>
 
 </body>
