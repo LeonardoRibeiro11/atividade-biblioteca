@@ -1,22 +1,43 @@
+
 <!DOCTYPE html>
-<html xmlns:th="...">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Locadora</title>
+    <title>Biblioteca Leonardo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
-<h1 th:text="${nomeSistema}">Nome Padrão</h1>
-<p th:text="${mensagemBoasVindas}">Mensagem Padrão</p>
+<h1 th:text="${nomeSistema}">Biblioteca Leonardo</h1>
 
-<a href="#">Gerenciar Livros</a>
+<p th:text="${mensagemBoasVindas}"> Sistema de gestão de livros </p>
+
+<a th:href="@{/livros}">Gerenciar Livros</a>
+
 <br><br>
-<a th:href="@{/sobre}">sobre a biblioteca</a>
+
+<a th:href="@{/autores}">Gerenciar Autores</a>
+
+<br><br>
+
+<a th:href="@{/categorias}">Gerenciar Categorias</a>
+
+<br><br>
+
+<a th:href="@{/sobre}">Sobre a biblioteca</a>
 
 <footer>
     <hr>
-    <p>Status: <span th:text="${statusOperacional}">Status padrão</span></p>
-    <p>&copy; <span th:text="${anoAtual}">2026</span>Biblioteca Leonardo</p>
+    <p>
+        Status:
+        <span th:text="${statusOperacional}">
+            Sistema operando normalmente
+        </span>
+    </p>
+
+    <p>
+        &copy; <span th:text="${anoAtual}">2026</span> Biblioteca Leonardo
+    </p>
 </footer>
 
 </body>
